@@ -1,0 +1,16 @@
+[
+  "src/generated/resources/data/tconstruct/loot_table/blocks/end_fluid_cannon.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/scorched_fluid_cannon.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/scorched_fuel_gauge.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/scorched_fuel_tank.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/scorched_ingot_gauge.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/scorched_ingot_tank.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/scorched_lantern.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/seared_casting_tank.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/seared_fluid_cannon.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/seared_fuel_gauge.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/seared_fuel_tank.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/seared_ingot_gauge.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/seared_ingot_tank.json",
+  "src/generated/resources/data/tconstruct/loot_table/blocks/seared_lantern.json"
+]
