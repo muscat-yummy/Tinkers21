@@ -12,7 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
 VERSION = os.environ.get("TINKERS21_RELEASE_VERSION", "3.12.1-port.0")
-LIBRARY_VERSION = {"3.12.1-port.3": "1.11-port.1", "3.12.1-port.4": "1.11-port.2", "3.12.1-port.5": "1.11-port.3", "3.12.1-port.6": "1.11-port.3", "3.12.1-port.7": "1.11-port.4", "3.12.1-port.8": "1.11-port.5", "3.12.1-port.9": "1.11-port.5", "3.12.1-port.10": "1.11-port.5"}.get(VERSION, "1.11-port.0")
+LIBRARY_VERSION = {"3.12.1-port.3": "1.11-port.1", "3.12.1-port.4": "1.11-port.2", "3.12.1-port.5": "1.11-port.3", "3.12.1-port.6": "1.11-port.3", "3.12.1-port.7": "1.11-port.4", "3.12.1-port.8": "1.11-port.5", "3.12.1-port.9": "1.11-port.5", "3.12.1-port.10": "1.11-port.5", "3.12.1-port.11": "1.11-port.5"}.get(VERSION, "1.11-port.0")
 
 
 def inspect_jar(path: Path, mod_id: str, version: str, required_class: str, license_path: str) -> None:
@@ -31,7 +31,7 @@ def inspect_jar(path: Path, mod_id: str, version: str, required_class: str, lice
         assert [(mod["modId"], mod["version"]) for mod in metadata["mods"]] == [(mod_id, version)]
         assert all("${" not in str(dependency) for dependencies in metadata["dependencies"].values()
                    for dependency in dependencies), f"Unexpanded dependency metadata: {path}"
-        if VERSION in ("3.12.1-port.7", "3.12.1-port.8", "3.12.1-port.9", "3.12.1-port.10"):
+        if VERSION in ("3.12.1-port.7", "3.12.1-port.8", "3.12.1-port.9", "3.12.1-port.10", "3.12.1-port.11"):
             dependencies = {d["modId"]: d for d in metadata["dependencies"][mod_id]}
             assert dependencies["neoforge"]["versionRange"] == "[21.1.249,)"
             if mod_id == "tconstruct":
@@ -99,7 +99,7 @@ def main() -> None:
              "scope": "unchanged server sources; includes accepted legacy smeltery fluid fix"},
             {"run": 38110981948, "sha": "01fa71cbaeddb4abe63c245b73a37f96c65255e7",
              "gate": "native datagen", "scope": "unchanged generated data/datagen"}]
-    if VERSION in ("3.12.1-port.7", "3.12.1-port.8", "3.12.1-port.9", "3.12.1-port.10"):
+    if VERSION in ("3.12.1-port.7", "3.12.1-port.8", "3.12.1-port.9", "3.12.1-port.10", "3.12.1-port.11"):
         provenance["minimum_neoforge"] = "21.1.249"
         provenance["accepted_gates"] = [
             {"run": int(os.environ["GITHUB_RUN_ID"]), "sha": os.environ["GITHUB_SHA"],
@@ -132,6 +132,15 @@ def main() -> None:
              "gate": "strict actual graphical native EMI alone, all categories and core/addon/books/armor/slimes/fluid rendering"},
             {"run": int(os.environ["GITHUB_RUN_ID"]), "sha": os.environ["GITHUB_SHA"],
              "gate": "production assembly on pinned251; exact shipping TiC and reused Mantle5 installed on NeoForge249 and251"}]
+    if VERSION == "3.12.1-port.11":
+        provenance["accepted_gates"] = [
+            {"run": int(os.environ["TANK_DROPS_RUN"]), "sha": os.environ["TANK_DROPS_SHA"],
+             "gate": "complete native datagen with exact committed output; all32 actual GameTests including fourteen tank mining/drop/item save/replacement and empty variants"},
+            {"run": 38224274046, "sha": "2e6a304a73149b2bf5065fada7640d6e953d597e",
+             "gate": "strict graphical native EMI standalone and core/addon/book/armor/slime/fluid rendering",
+             "scope": "unchanged client/runtime Java/resources except the fourteen tank server loot tables; exact source bound checked during distribution"},
+            {"run": int(os.environ["GITHUB_RUN_ID"]), "sha": os.environ["GITHUB_SHA"],
+             "gate": "pinned251 production assembly and exact jars with published Mantle5 on installed NeoForge249/251"}]
     evidence = ROOT / "build/release-evidence"
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
